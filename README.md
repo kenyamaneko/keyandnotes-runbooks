@@ -11,6 +11,7 @@
 | iOS のアプリを初めて公開する | [プライバシーポリシー](web/privacy-policy.md)、[初回の設定](app-store/initial-setup.md)、[アプリ内課金](app-store/in-app-purchase.md)、[RevenueCat](sdk/revenuecat.md)、[Sentry](sdk/sentry.md)、[購入の確認](purchase-check/ios.md)、[配布と審査への提出](app-store/release.md)、[AdMob](sdk/admob.md) |
 | Android のアプリを初めて公開する | [プライバシーポリシー](web/privacy-policy.md)、[初回の設定](google-play/initial-setup.md)、[アプリ内課金](google-play/in-app-purchase.md)、[RevenueCat](sdk/revenuecat.md)、[Sentry](sdk/sentry.md)、[リリース](google-play/release.md) (内部テストの配布の後に[購入の確認](purchase-check/android.md))、[AdMob](sdk/admob.md) |
 | 公開したアプリを運用する | [App Store の公開後の運用](app-store/after-release.md)、[Google Play の公開後の運用](google-play/after-release.md) |
+| Cloudflare に初めてデプロイする | [API トークン](services/cloudflare-api-token.md)、[wrangler の認証とシークレット](cloudflare/worker.md)、[Terraform](cloudflare/terraform.md)、[D1](cloudflare/d1.md)、[GitHub の変数とシークレット](github/actions-settings.md)、[バージョンタグと本番デプロイ](github/release.md) |
 | Google Cloud に初めてデプロイする | [プロジェクトの準備](google-cloud/project.md)、[Terraform](google-cloud/terraform.md)、[シークレット](google-cloud/secrets.md)、[GitHub の変数とシークレット](github/actions-settings.md)、[バージョンタグと本番デプロイ](github/release.md) |
 
 次の作業は、表の順番と別のときに行う。
@@ -47,10 +48,16 @@
 | [Firestore のバックアップと復旧](google-cloud/firestore-backup.md) | export と import |
 | [Google でのログインとテストユーザー](google-cloud/firebase-auth.md) | Firebase Authentication |
 | [Slack の通知チャネル](google-cloud/slack-alert.md) | Cloud Monitoring のアラートの通知先 |
+| [Google Cloud の調査と環境変数の一時的な変更](google-cloud/monitoring.md) | ダッシュボード、エラーログ、費用、Cloud Run の環境変数 |
 | [GitHub の変数とシークレット](github/actions-settings.md) | Environments、変数、シークレット |
+| [ワークフローの手動の実行と結果の確認](github/workflow.md) | GitHub Actions |
 | [変更の Pull Request とマージ](github/pull-request.md) | ブランチの作成、コミット、マージ |
 | [GitHub Pages](github/pages.md) | 有効化 |
 | [バージョンタグと本番デプロイ](github/release.md) | 最初のタグ、本番デプロイ、再実行 |
+| [wrangler の認証と Worker のシークレット](cloudflare/worker.md) | ログイン、環境変数、Worker のシークレット |
+| [Cloudflare の Terraform](cloudflare/terraform.md) | R2 の状態ファイル用バケット、適用 |
+| [D1](cloudflare/d1.md) | マイグレーション、復元 |
+| [Upstash の Redis](services/upstash-redis.md) | データベースの作成、接続文字列 |
 | [Cloudflare の API トークン](services/cloudflare-api-token.md) | API トークンと R2 のトークン |
 | [Slack のアプリ](services/slack-app.md) | Webhook、Bot Token、署名シークレット |
 | [Anthropic の API キー](services/anthropic-api-key.md) | API キーの発行 |
