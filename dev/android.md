@@ -154,3 +154,29 @@ React Native のアプリを実行する場合は、Android の実行のコマ�
    adb devices
    ```
    - 想定結果: `List of devices attached` の下に、端末のシリアル番号と `device` が表示される
+
+## リリースビルドの作成
+
+React Native のアプリのリリースビルドを手元で作る。先に、[Google Play の初回の設定](../google-play/initial-setup.md) の「リリースの署名の設定」を終えておく。`{{Android のフォルダの場所}}`、`{{Gradle のタスク}}`、`{{成果物のフォルダ}}` は、アプリのリポジトリの手順書で確認する (例: タスクは AAB なら `bundleRelease`、APK なら `assembleRelease`)。
+
+1. ターミナルで、Android のフォルダに移動する。
+
+   ```bash
+   cd {{Android のフォルダの場所}}
+   ```
+
+   - 想定結果: 何も表示されない
+2. ビルドする。Sentry にソースマップをアップロードするアプリで、提出しない検証のためのビルドは、コマンドの前に `SENTRY_DISABLE_AUTO_UPLOAD=true` を付ける。
+
+   ```bash
+   ./gradlew {{Gradle のタスク}}
+   ```
+
+   - 想定結果: `BUILD SUCCESSFUL` が表示される
+3. 成果物ができたことを確かめる。
+
+   ```bash
+   ls {{成果物のフォルダ}}
+   ```
+
+   - 想定結果: AAB か APK のファイルが表示される
