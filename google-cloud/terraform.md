@@ -152,7 +152,7 @@ Terraform が Cloud Run を作らないアプリは、「init と apply」で 1 
    - 想定結果: `Apply complete!` と表示される
 3. [Secret Manager への値の登録](secrets.md) の手順で、アプリが読むシークレットの値をすべて登録する。
    - 想定結果: すべてのシークレットに、`enabled` のバージョンがある
-4. 「最初のイメージのプッシュ」の手順をすべて行う。
+4. 「最初のイメージのプッシュ」の手順をすべて行う。Terraform が Cloud Run の起動に必要な環境変数を設定しないアプリは、代わりに「サンプルのイメージの登録」の手順をすべて行う。
    - 想定結果: プッシュしたイメージが一覧に表示される
 5. 「init と apply」の手順 1、4、5 を行い、全体を適用する。
    - 想定結果: `Apply complete!` と、出力の値が表示される
@@ -186,6 +186,48 @@ Terraform が Cloud Run を作らないアプリは、「init と apply」で 1 
 
    - 想定結果: エラーが表示されずに終わる
 5. イメージが登録されたことを確かめる。
+
+   ```sh
+   gcloud artifacts docker images list asia-northeast1-docker.pkg.dev/{{プロジェクト ID}}/{{リポジトリ名}}/{{イメージ名}} --include-tags
+   ```
+
+   - 想定結果: `TAGS` が `{{タグ}}` の行が表示される
+
+## サンプルのイメージの登録
+
+Terraform が Cloud Run の起動に必要な環境変数を設定しないアプリでは、アプリのイメージは適用の時点で起動に失敗する。公開されているサンプルのイメージを、Terraform の定義の `image` と同じ名前とタグで登録する。本来のイメージには、デプロイで差し替わる。
+
+1. Docker の認証を設定する。
+
+   ```sh
+   gcloud auth configure-docker asia-northeast1-docker.pkg.dev
+   ```
+
+   - 想定結果: 設定の内容と、続けるかの確認が表示される。設定済みのときは確認されない
+2. 確認が表示されたときは、`y` を入力する。
+   - 想定結果: エラーが表示されずに終わる
+3. サンプルのイメージを取得する。
+
+   ```sh
+   docker pull --platform linux/amd64 us-docker.pkg.dev/cloudrun/container/hello:latest
+   ```
+
+   - 想定結果: `Status:` で始まる行が表示される
+4. サンプルのイメージに、登録先の名前とタグを付ける。
+
+   ```sh
+   docker tag us-docker.pkg.dev/cloudrun/container/hello:latest asia-northeast1-docker.pkg.dev/{{プロジェクト ID}}/{{リポジトリ名}}/{{イメージ名}}:{{タグ}}
+   ```
+
+   - 想定結果: 何も表示されない
+5. イメージをプッシュする。
+
+   ```sh
+   docker push asia-northeast1-docker.pkg.dev/{{プロジェクト ID}}/{{リポジトリ名}}/{{イメージ名}}:{{タグ}}
+   ```
+
+   - 想定結果: `digest:` を含む行が表示される
+6. イメージが登録されたことを確かめる。
 
    ```sh
    gcloud artifacts docker images list asia-northeast1-docker.pkg.dev/{{プロジェクト ID}}/{{リポジトリ名}}/{{イメージ名}} --include-tags
