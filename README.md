@@ -37,20 +37,30 @@
 | [iOS の購入の確認](purchase-check/ios.md) | サンドボックスでの購入と引き継ぎ |
 | [Android の購入の確認](purchase-check/android.md) | ライセンス テスターでの購入と引き継ぎ |
 | [プライバシーポリシーの更新と公開](web/privacy-policy.md) | keyandnotes.com のポリシーの更新 |
-| [Android の開発環境](dev/android.md) | JDK、Android SDK、エミュレーター、実機の設定 |
-| [iOS のシミュレータと実機](dev/ios.md) | 共有のシミュレータ、デベロッパモード |
+| [Android の開発環境](dev/android.md) | JDK、Android SDK、エミュレーター、実機の設定、リリースビルド |
+| [iOS のシミュレータと実機](dev/ios.md) | 共有のシミュレータ、デベロッパモード、Xcode のワークスペースと Apple Account |
+| [React Native のアプリの実行](dev/react-native.md) | シミュレータ、エミュレーター、Android の実機 |
+| [Expo のネイティブプロジェクトの生成](dev/expo.md) | iOS と Android の prebuild |
+| [Node.js の依存の導入](dev/node.md) | 依存パッケージ、Playwright のブラウザ |
+| [Python の仮想環境](dev/python.md) | 仮想環境の作成と依存の導入 |
+| [Firebase のエミュレーターが使う Java](dev/firebase-emulator.md) | Java の導入 |
 | [CI 用の Mac ランナー](dev/mac-runner.md) | 自前のランナーの登録 |
 | [Unity のプロジェクト](dev/unity.md) | プロジェクトの作成と実機での実行 |
 | [Google Cloud のプロジェクトの準備](google-cloud/project.md) | ログイン、プロジェクト、課金、API |
 | [Terraform](google-cloud/terraform.md) | 状態ファイル用バケット、初回の適用、反映 |
 | [Secret Manager](google-cloud/secrets.md) | 値の登録と確認 |
 | [切り戻しと緊急停止](google-cloud/rollback.md) | Cloud Run、Firebase Hosting |
+| [Cloud Run のジョブの手動の実行とログ](google-cloud/cloud-run-job.md) | ジョブの実行、Logs Explorer |
+| [サービス アカウントへのロールの付与](google-cloud/iam.md) | 手でのロールの付与 |
+| [Data Studio での可視化](google-cloud/data-studio.md) | BigQuery のテーブルの接続 |
 | [Firestore のバックアップと復旧](google-cloud/firestore-backup.md) | export と import |
 | [Google でのログインとテストユーザー](google-cloud/firebase-auth.md) | Firebase Authentication |
 | [Slack の通知チャネル](google-cloud/slack-alert.md) | Cloud Monitoring のアラートの通知先 |
-| [Google Cloud の調査と環境変数の一時的な変更](google-cloud/monitoring.md) | ダッシュボード、エラーログ、費用、Cloud Run の環境変数 |
+| [Google Cloud の調査と環境変数の一時的な変更](google-cloud/monitoring.md) | ダッシュボード、ログ、費用、Cloud Run の環境変数と認証付きの呼び出し |
 | [GitHub の変数とシークレット](github/actions-settings.md) | Environments、変数、シークレット |
 | [ワークフローの手動の実行と結果の確認](github/workflow.md) | GitHub Actions |
+| [リポジトリのクローン](github/clone.md) | クローン |
+| [手元で打つバージョンタグ](github/tag.md) | タグを手で打つアプリのタグ |
 | [変更の Pull Request とマージ](github/pull-request.md) | ブランチの作成、コミット、マージ |
 | [GitHub Pages](github/pages.md) | 有効化 |
 | [バージョンタグと本番デプロイ](github/release.md) | 最初のタグ、本番デプロイ、再実行 |
@@ -61,3 +71,7 @@
 | [Cloudflare の API トークン](services/cloudflare-api-token.md) | API トークンと R2 のトークン |
 | [Slack のアプリ](services/slack-app.md) | Webhook、Bot Token、署名シークレット |
 | [Anthropic の API キー](services/anthropic-api-key.md) | API キーの発行 |
+| [Stripe の Webhook](services/stripe-webhook.md) | Webhook エンドポイントと署名シークレット |
+| [Kaggle](services/kaggle.md) | API トークン、コンペのルールへの同意、通知 |
+| [Gmail のフィルタ](services/gmail-filter.md) | 条件に合うメールへのラベル |
+| [Google Apps Script](services/apps-script.md) | プロジェクト、同意画面、トリガー |
