@@ -37,7 +37,7 @@
 | [iOS の購入の確認](purchase-check/ios.md) | サンドボックスでの購入と引き継ぎ |
 | [Android の購入の確認](purchase-check/android.md) | ライセンス テスターでの購入と引き継ぎ |
 | [プライバシーポリシーの更新と公開](web/privacy-policy.md) | keyandnotes.com のポリシーの更新 |
-| [Android の開発環境](dev/android.md) | JDK、Android SDK、エミュレーター、実機の設定、リリースビルド |
+| [Android の開発環境](dev/android.md) | JDK、Android SDK、エミュレーター、実機の設定、1Password CLI、リリースビルド |
 | [iOS のシミュレータと実機](dev/ios.md) | 共有のシミュレータ、デベロッパモード、Xcode のワークスペースと Apple Account |
 | [React Native のアプリの実行](dev/react-native.md) | シミュレータ、エミュレーター、Android の実機 |
 | [Expo のネイティブプロジェクトの生成](dev/expo.md) | iOS と Android の prebuild |
