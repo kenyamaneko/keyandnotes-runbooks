@@ -13,6 +13,7 @@ Apple Silicon の Mac で Android のアプリをビルドし、エミュレー�
   - `{{コンパイルに使う SDK のバージョン}}` と `{{ビルドツールのバージョン}}`：アプリのリポジトリの `android/build.gradle` で確認する。値が書かれていない場合は、アプリのリポジトリの手順書で確認する
   - `{{アプリのリポジトリの android フォルダの場所}}`：アプリのリポジトリをクローンした場所の `android` フォルダ
   - `{{AVD の名前}}`：`emulator -list-avds` の一覧で確認する。共有のエミュレーターは `Pixel_10a_API_36` である
+  - 「リリースビルドの作成」の署名に使う `{{保管庫の ID}}`、`{{項目の ID}}`、`{{鍵のファイル名}}`、`{{鍵の別名}}`、`{{接頭辞}}`：アプリのリポジトリの手順書で確認する
 
 ## 注意書き
 
@@ -155,6 +156,30 @@ React Native のアプリを実行する場合は、Android の実行のコマ�
    ```
    - 想定結果: `List of devices attached` の下に、端末のシリアル番号と `device` が表示される
 
+## 1Password CLI の準備
+
+Mac ごとに初回だけ行う。リリースビルドの署名の鍵とパスワードを、1Password から渡すために使う。
+
+1. ターミナルで、1Password のアプリを導入する。
+   ```bash
+   brew install --cask 1password
+   ```
+   - 想定結果: エラーが表示されずに終わる
+2. 1Password のアプリを開き、サインインする。
+   - 想定結果: 項目の一覧が表示される
+3. 1Password CLI を導入する。
+   ```bash
+   brew install --cask 1password-cli
+   ```
+   - 想定結果: エラーが表示されずに終わる
+4. 1Password のアプリで command キーと `,` キーを押し、「開発者」の「1Password CLIと連携する」をオンにする。
+   - 想定結果: 「1Password CLIと連携する」がオンになる
+5. ターミナルで、CLI がアプリと連携できることを確かめる。承認の画面が表示されたら許可する。
+   ```bash
+   op vault list
+   ```
+   - 想定結果: 保管庫の ID と名前の一覧が表示される
+
 ## リリースビルドの作成
 
 React Native のアプリのリリースビルドを手元で作る。先に、[Google Play の初回の設定](../google-play/initial-setup.md) の「リリースの署名の設定」を終えておく。`{{Android のフォルダの場所}}`、`{{Gradle のタスク}}`、`{{成果物のフォルダ}}` は、アプリのリポジトリの手順書で確認する (例: タスクは AAB なら `bundleRelease`、APK なら `assembleRelease`)。
@@ -166,10 +191,19 @@ React Native のアプリのリリースビルドを手元で作る。先に、[
    ```
 
    - 想定結果: 何も表示されない
-2. ビルドする。Sentry にソースマップをアップロードするアプリで、提出しない検証のためのビルドは、コマンドの前に `SENTRY_DISABLE_AUTO_UPLOAD=true` を付ける。
+2. ビルドする。このコマンドは、鍵のファイルを一時フォルダに取り出し、パスワードを環境変数で渡してビルドし、終わると鍵のファイルを削除する。1Password の承認の画面が表示されたら許可する。承認しないまま時間がたつと `authorization timeout` で失敗する。Sentry にソースマップをアップロードするアプリで、提出しない検証のためのビルドは、`op run` の前に `SENTRY_DISABLE_AUTO_UPLOAD=true ` を足す。
 
    ```bash
-   ./gradlew {{Gradle のタスク}}
+   (
+     d=$(mktemp -d) || exit 1
+     trap 'rm -f "$d/upload.keystore"; rmdir "$d"' EXIT
+     op read --out-file "$d/upload.keystore" "op://{{保管庫の ID}}/{{項目の ID}}/{{鍵のファイル名}}" >/dev/null || exit 1
+     ORG_GRADLE_PROJECT_{{接頭辞}}_UPLOAD_STORE_FILE="$d/upload.keystore" \
+     ORG_GRADLE_PROJECT_{{接頭辞}}_UPLOAD_KEY_ALIAS="{{鍵の別名}}" \
+     ORG_GRADLE_PROJECT_{{接頭辞}}_UPLOAD_STORE_PASSWORD="op://{{保管庫の ID}}/{{項目の ID}}/password" \
+     ORG_GRADLE_PROJECT_{{接頭辞}}_UPLOAD_KEY_PASSWORD="op://{{保管庫の ID}}/{{項目の ID}}/password" \
+     op run -- ./gradlew {{Gradle のタスク}} --no-daemon
+   )
    ```
 
    - 想定結果: `BUILD SUCCESSFUL` が表示される
