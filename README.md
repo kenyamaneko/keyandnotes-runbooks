@@ -55,6 +55,7 @@
 | [Data Studio での可視化](google-cloud/data-studio.md) | BigQuery のテーブルの接続 |
 | [Firestore のバックアップと復旧](google-cloud/firestore-backup.md) | export と import |
 | [Google でのログインとテストユーザー](google-cloud/firebase-auth.md) | Firebase Authentication |
+| [Firebase Hosting の独自ドメイン](google-cloud/hosting-domain.md) | DNS のレコードの登録、接続の確認 |
 | [Slack の通知チャネル](google-cloud/slack-alert.md) | Cloud Monitoring のアラートの通知先 |
 | [Google Cloud の調査と環境変数の一時的な変更](google-cloud/monitoring.md) | ダッシュボード、ログ、費用、Cloud Run の環境変数と認証付きの呼び出し |
 | [GitHub の変数とシークレット](github/actions-settings.md) | Environments、変数、シークレット |
@@ -62,6 +63,7 @@
 | [リポジトリのクローン](github/clone.md) | クローン |
 | [手元で打つバージョンタグ](github/tag.md) | タグを手で打つアプリのタグ |
 | [変更の Pull Request とマージ](github/pull-request.md) | ブランチの作成、コミット、マージ |
+| [main ブランチの保護](github/ruleset.md) | 必須のステータスチェック |
 | [GitHub Pages](github/pages.md) | 有効化 |
 | [バージョンタグと本番デプロイ](github/release.md) | 最初のタグ、本番デプロイ、再実行 |
 | [wrangler の認証と Worker のシークレット](cloudflare/worker.md) | ログイン、環境変数、Worker のシークレット |
@@ -72,6 +74,10 @@
 | [Slack のアプリ](services/slack-app.md) | Webhook、Bot Token、署名シークレット |
 | [Anthropic の API キー](services/anthropic-api-key.md) | API キーの発行 |
 | [Stripe の Webhook](services/stripe-webhook.md) | Webhook エンドポイントと署名シークレット |
+| [Stripe のシークレットキー](services/stripe-api-key.md) | サンドボックスと本番環境のキー |
+| [Stripe の定期支払いの設定](services/stripe-billing.md) | 支払いの再試行、カスタマーポータル |
+| [Resend の送信元のドメインと API キー](services/resend.md) | 送信元のドメインと API キー |
+| [Resend の Webhook](services/resend-webhook.md) | Webhook と署名シークレット |
 | [Kaggle](services/kaggle.md) | API トークン、コンペのルールへの同意、通知 |
 | [Gmail のフィルタ](services/gmail-filter.md) | 条件に合うメールへのラベル |
 | [Google Apps Script](services/apps-script.md) | プロジェクト、同意画面、トリガー |
